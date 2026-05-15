@@ -374,6 +374,7 @@
     font-size: 20px; font-weight: 600; color: var(--teal); margin-bottom: 10px;
   }
   .service-card p { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+  .service-card-text { display: block; }
 
   /* ===== ABOUT ===== */
   #about {
@@ -656,163 +657,197 @@
   .hero-section { min-height: calc(100vh - 80px); position: relative; overflow: hidden; }
   .featured-services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
 
-  /* ===== MOBILE — up to 768px ===== */
+  /* ===== MOBILE — 768px and below ===== */
   @media (max-width: 768px) {
 
-    /* Hide custom cursor on touch */
+    /* === GLOBAL RESETS === */
     .cursor, .cursor-ring { display: none; }
+    body { padding-bottom: 68px; overflow-x: hidden; }
+    * { max-width: 100%; }
 
-    /* Body padding for bottom nav */
-    body { padding-bottom: 72px; }
+    /* === TOP NAV === */
+    nav {
+      padding: 10px 16px;
+      height: 56px;
+    }
+    .nav-links, .nav-cta { display: none !important; }
+    .nav-logo-icon { width: 32px; height: 32px; }
+    .nav-logo-icon svg { width: 16px; height: 16px; }
+    .nav-logo-text .main { font-size: 13px; }
+    .nav-logo-text .sub { font-size: 8.5px; letter-spacing: 0.8px; }
 
-    /* ----- NAV ----- */
-    nav { padding: 12px 16px; }
-    .nav-links, .nav-cta { display: none; }
-    .nav-logo-icon { width: 34px; height: 34px; }
-    .nav-logo-text .main { font-size: 14px; }
-    .nav-logo-text .sub { font-size: 9px; letter-spacing: 1px; }
-
-    /* ----- BOTTOM NAV ----- */
+    /* === BOTTOM TAB BAR === */
     .mobile-bottom-nav {
       display: flex !important;
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 500;
       background: var(--charcoal);
-      padding: 8px 0 env(safe-area-inset-bottom, 8px);
+      height: 60px;
+      padding: 0;
+      padding-bottom: env(safe-area-inset-bottom, 0);
       justify-content: space-around; align-items: center;
-      border-top: 1px solid rgba(255,255,255,0.07);
-      box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 -2px 16px rgba(0,0,0,0.35);
     }
     .mobile-bottom-nav a {
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
-      color: rgba(255,255,255,0.45); text-decoration: none;
-      font-size: 9px; font-weight: 600; letter-spacing: 0.4px;
-      cursor: pointer; background: none; border: none;
-      padding: 4px 8px; border-radius: 10px; transition: color 0.2s;
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 2px;
+      color: rgba(255,255,255,0.4); text-decoration: none;
+      font-size: 9px; font-weight: 600; letter-spacing: 0.3px;
+      flex: 1; height: 100%;
+      border: none; background: none; cursor: pointer;
+      transition: color 0.2s;
+      -webkit-tap-highlight-color: transparent;
     }
-    .mobile-bottom-nav a span.nav-icon { font-size: 19px; line-height: 1; }
+    .mobile-bottom-nav a span.nav-icon { font-size: 20px; line-height: 1.1; }
     .mobile-bottom-nav a.active { color: var(--gold); }
     .mobile-bottom-nav a.nav-book {
-      background: var(--teal); color: white !important;
-      border-radius: 50px; padding: 7px 16px;
+      color: white !important;
+      background: var(--teal);
+      border-radius: 16px;
+      margin: 8px 4px;
+      flex: 1.2;
+      height: calc(100% - 16px);
     }
 
-    /* ----- SECTION WRAPPERS ----- */
-    .section-pt-sm { padding-top: 62px; min-height: 0; }
-    .section-pt-lg { padding-top: 62px; min-height: 0; }
-    .section-inner { padding: 28px 16px !important; }
-    .about-section { padding: 32px 16px !important; }
-    .hero-section { min-height: auto; }
-    .section-header { margin-bottom: 22px; }
-    .section-title { font-size: 27px; line-height: 1.2; }
-    .section-tag { font-size: 10px; letter-spacing: 1.5px; margin-bottom: 6px; }
-    .section-desc { font-size: 13px; line-height: 1.65; margin-top: 6px; }
+    /* === SECTION WRAPPERS === */
+    .section-pt-sm { padding-top: 56px !important; min-height: 0 !important; }
+    .section-pt-lg  { padding-top: 56px !important; min-height: 0 !important; }
+    .section-inner  { padding: 24px 16px 32px !important; max-width: 100% !important; }
+    .about-section  { padding: 28px 16px !important; }
+    .hero-section   { min-height: 0 !important; }
 
-    /* ----- HERO ----- */
+    /* === SECTION HEADERS === */
+    .section-header { margin-bottom: 20px; }
+    .section-tag    { font-size: 10px; letter-spacing: 1.2px; margin-bottom: 5px; }
+    .section-title  { font-size: 26px; line-height: 1.2; }
+    .section-desc   { font-size: 13px; line-height: 1.6; margin-top: 6px; max-width: 100% !important; }
+
+    /* === HERO === */
+    .hero-bg { background: radial-gradient(ellipse 90% 50% at 50% 0%, rgba(26,74,74,0.06) 0%, transparent 70%); }
     .hero-pattern { display: none; }
     .hero-content {
       grid-template-columns: 1fr !important;
-      padding: 24px 16px 32px !important;
+      padding: 20px 16px 28px !important;
       gap: 0 !important;
       text-align: center;
     }
     .hero-right, .hero-float-badge { display: none !important; }
-    .hero-badge { font-size: 10px; padding: 5px 12px; margin-bottom: 14px; }
-    .hero-headline { font-size: 32px; line-height: 1.1; margin-bottom: 6px; }
-    .hero-name { font-size: 15px; margin-bottom: 14px; }
-    .hero-desc { font-size: 13px; line-height: 1.65; max-width: 100%; margin-bottom: 20px; }
-    .hero-actions { flex-direction: column; align-items: stretch; gap: 10px; }
-    .btn-primary { justify-content: center; width: 100%; padding: 13px 20px; font-size: 14px; border-radius: 12px; }
-    .btn-secondary { justify-content: center; width: 100%; padding: 11px 0; font-size: 14px; }
+    .hero-left { width: 100%; }
+    .hero-badge { font-size: 10px; padding: 5px 12px; margin-bottom: 12px; }
+    .hero-headline  { font-size: 30px; line-height: 1.1; margin-bottom: 5px; }
+    .hero-headline em { font-size: 30px; }
+    .hero-name      { font-size: 14px; margin-bottom: 12px; }
+    .hero-desc      { font-size: 13px; line-height: 1.6; max-width: 100% !important; margin-bottom: 18px; }
+    .hero-actions   { flex-direction: column; align-items: stretch; gap: 10px; }
+    .btn-primary    { justify-content: center; width: 100% !important; padding: 14px 20px; font-size: 14px; border-radius: 12px; }
+    .btn-secondary  { justify-content: center; width: 100% !important; padding: 12px 0; font-size: 14px; border: 1.5px solid var(--teal-pale); border-radius: 12px; }
     .hero-stats {
-      display: grid; grid-template-columns: repeat(3,1fr);
-      gap: 0; margin-top: 22px; padding-top: 18px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0; margin-top: 20px; padding-top: 16px;
       border-top: 1px solid var(--gold-light);
     }
-    .stat { text-align: center; padding: 0 4px; border-right: 1px solid var(--gold-light); }
+    .stat { text-align: center; padding: 0 6px; border-right: 1px solid var(--gold-light); }
     .stat:last-child { border-right: none; }
-    .stat-num { font-size: 22px; }
-    .stat-num span { font-size: 14px; }
-    .stat-label { font-size: 9px; margin-top: 2px; }
+    .stat-num       { font-size: 20px; }
+    .stat-num span  { font-size: 13px; }
+    .stat-label     { font-size: 9px; margin-top: 2px; line-height: 1.3; }
 
-    /* ----- SERVICES STRIP ----- */
-    .services-strip { padding: 12px 0; }
+    /* === SERVICES MARQUEE STRIP === */
+    .services-strip { padding: 10px 0; }
+    .strip-item     { font-size: 11px; padding: 0 20px; gap: 8px; }
 
-    /* ----- DASHBOARD ----- */
-    .dashboard { padding: 28px 16px; }
-    .dashboard-grid { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
-    .dash-card { padding: 14px 12px; }
+    /* === DASHBOARD === */
+    .dashboard { padding: 24px 16px 28px; }
+    .dashboard-grid { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .dash-card { padding: 14px 12px; border-radius: 12px; }
     .dash-card::before { height: 2px; }
-    .dash-card-icon { width: 34px; height: 34px; font-size: 15px; border-radius: 8px; margin-bottom: 8px; }
-    .dash-card-num { font-size: 24px; }
-    .dash-card-label { font-size: 11px; }
-    .dash-card-trend { font-size: 9px; padding: 2px 6px; margin-top: 6px; }
-    .featured-services-grid { grid-template-columns: 1fr !important; gap: 10px; }
+    .dash-card-icon   { width: 32px; height: 32px; font-size: 15px; border-radius: 8px; margin-bottom: 8px; }
+    .dash-card-num    { font-size: 22px; }
+    .dash-card-label  { font-size: 11px; }
+    .dash-card-trend  { font-size: 9px; padding: 2px 6px; margin-top: 5px; }
 
-    /* ----- SERVICES PAGE ----- */
+    /* Featured services on home */
+    .featured-services-grid {
+      grid-template-columns: 1fr !important;
+      gap: 10px !important;
+    }
+
+    /* === SERVICES PAGE === */
+    #services { padding: 24px 16px 32px !important; max-width: 100% !important; }
     .services-grid { grid-template-columns: 1fr; gap: 10px; }
-    .service-card { padding: 18px 14px; border-radius: 12px; }
-    .service-card h3 { font-size: 16px; margin-bottom: 5px; }
-    .service-card p { font-size: 12px; line-height: 1.6; }
-    .service-icon { width: 40px; height: 40px; font-size: 18px; border-radius: 10px; margin-bottom: 10px; }
+    .service-card   { padding: 16px 14px; border-radius: 12px; display: flex; align-items: flex-start; gap: 14px; }
+    .service-icon   { width: 44px; height: 44px; min-width: 44px; font-size: 20px; border-radius: 10px; margin-bottom: 0; }
+    .service-card-text { flex: 1; }
+    .service-card h3 { font-size: 15px; margin-bottom: 4px; }
+    .service-card p  { font-size: 12px; line-height: 1.55; }
 
-    /* ----- ABOUT ----- */
-    .about-inner { grid-template-columns: 1fr !important; gap: 18px; }
-    .about-highlights { gap: 10px; margin-top: 18px; }
-    .about-highlight { padding: 12px 12px; gap: 10px; border-radius: 10px; }
-    .about-highlight-icon { width: 34px; height: 34px; font-size: 14px; border-radius: 10px; }
-    .about-highlight-text h4 { font-size: 13px; }
-    .about-highlight-text p { font-size: 12px; }
-    .about-right { gap: 10px; }
-    .about-card { padding: 14px 16px; border-radius: 12px; }
+    /* === ABOUT === */
+    .about-inner { grid-template-columns: 1fr !important; gap: 16px; }
+    .about-highlights { gap: 10px; margin-top: 16px; }
+    .about-highlight  { padding: 12px; gap: 10px; border-radius: 10px; }
+    .about-highlight-icon { width: 36px; height: 36px; min-width: 36px; font-size: 16px; border-radius: 10px; }
+    .about-highlight-text h4 { font-size: 13px; margin-bottom: 2px; }
+    .about-highlight-text p  { font-size: 12px; }
+    .about-right  { gap: 10px; }
+    .about-card   { padding: 14px 14px; border-radius: 12px; }
     .about-card h4 { font-size: 14px; margin-bottom: 6px; }
     .about-card p, .about-card li { font-size: 12px; line-height: 1.6; }
-    .about-card ul { gap: 6px; }
+    .about-card ul { gap: 6px; margin-top: 4px; }
 
-    /* ----- APPOINTMENT ----- */
+    /* === APPOINTMENT === */
+    #appointment { padding: 24px 16px 32px !important; max-width: 100% !important; }
     .appointment-grid { grid-template-columns: 1fr !important; gap: 14px; }
     .appt-info { gap: 10px; }
-    .appt-info-card { padding: 14px 14px; border-radius: 12px; }
-    .appt-info-card h4 { font-size: 15px; margin-bottom: 8px; }
-    .appt-info-card p, .appt-info-card a { font-size: 13px !important; }
-    .appt-hour-row { flex-direction: column; align-items: flex-start; gap: 1px; padding: 7px 0; font-size: 12px; }
-    .appt-form-card { padding: 20px 14px !important; border-radius: 12px; }
-    .appt-form-title { font-size: 19px; }
-    .appt-form-sub { font-size: 12px; }
+    .appt-info-card { padding: 14px; border-radius: 12px; }
+    .appt-info-card h4 { font-size: 15px; margin-bottom: 8px; gap: 8px; }
+    .appt-info-card h4 span { font-size: 16px; }
+    .appt-info-card p { font-size: 13px !important; }
+    .appt-info-card a { font-size: 15px !important; }
+    .appt-hour-row { flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 0; font-size: 12px; }
+    .appt-hour-row .time, .appt-hour-row .closed { font-size: 12px; }
+    .appt-form-card { padding: 20px 16px !important; border-radius: 14px !important; gap: 20px !important; }
+    .appt-form-title { font-size: 20px !important; }
+    .appt-form-sub  { font-size: 12px !important; }
 
-    /* ----- CONTACT ----- */
+    /* === CONTACT === */
     .contact-grid { grid-template-columns: 1fr !important; gap: 10px; }
     .contact-card { padding: 18px 14px; border-radius: 12px; }
-    .contact-card-icon { width: 44px; height: 44px; font-size: 18px; margin-bottom: 10px; }
-    .contact-card h3 { font-size: 16px; margin-bottom: 8px; }
-    .contact-card p { font-size: 12px; line-height: 1.65; }
-    .contact-card a { font-size: 13px; margin-top: 8px; }
-    .map-section { margin-top: 20px; border-radius: 12px; }
-    .map-placeholder { height: 160px; }
-    .map-placeholder .map-icon { font-size: 32px; }
-    .map-placeholder h4 { font-size: 15px; }
-    .map-placeholder p { font-size: 11px; }
+    .contact-card-icon { width: 46px; height: 46px; font-size: 20px; margin-bottom: 10px; }
+    .contact-card h3 { font-size: 16px; margin-bottom: 6px; }
+    .contact-card p  { font-size: 12px; line-height: 1.65; }
+    .contact-card a  { font-size: 13px; margin-top: 8px; }
+    .map-section   { margin-top: 16px; border-radius: 12px; }
+    .map-placeholder { height: 160px; gap: 8px; }
+    .map-placeholder .map-icon { font-size: 28px; }
+    .map-placeholder h4 { font-size: 14px; }
+    .map-placeholder p  { font-size: 11px; max-width: 85%; }
+    .map-placeholder a  { padding: 8px 18px; font-size: 12px; }
 
-    /* ----- FOOTER ----- */
-    footer { padding: 20px 16px 14px; }
-    .footer-inner { flex-direction: column; text-align: center; gap: 12px; }
-    .footer-logo .main { font-size: 15px; }
-    .footer-logo .sub { font-size: 10px; }
-    .footer-text { font-size: 11px; }
-    .footer-emergency { justify-content: center; padding: 10px 14px; border-radius: 10px; }
+    /* === FOOTER === */
+    footer { padding: 20px 16px 16px; }
+    .footer-inner { flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+    .footer-logo .main  { font-size: 16px; }
+    .footer-logo .sub   { font-size: 10px; }
+    .footer-text        { font-size: 11px; }
+    .footer-emergency   { justify-content: center; padding: 10px 16px; border-radius: 10px; gap: 8px; }
+    .footer-emergency .icon { font-size: 18px; }
     .footer-emergency p strong { font-size: 13px; }
+    .footer-emergency p { font-size: 11px; }
 
-    /* ----- TOAST ----- */
-    .toast { bottom: 80px; right: 12px; left: 12px; text-align: center; font-size: 12px; padding: 10px 14px; }
+    /* === TOAST === */
+    .toast { bottom: 76px; right: 12px; left: 12px; text-align: center; font-size: 12px; padding: 10px 14px; border-radius: 10px; }
   }
 
-  /* Very small phones */
+  /* === VERY SMALL PHONES (≤ 360px) === */
   @media (max-width: 360px) {
     .hero-headline { font-size: 26px; }
-    .hero-stats { grid-template-columns: 1fr; }
+    .hero-headline em { font-size: 26px; }
+    .hero-stats { grid-template-columns: 1fr; gap: 0; }
     .stat { border-right: none; border-bottom: 1px solid var(--gold-light); padding: 8px 0; }
     .stat:last-child { border-bottom: none; }
     .dashboard-grid { grid-template-columns: 1fr; }
-    nav { padding: 10px 12px; }
+    nav { height: 52px; }
+    .section-title { font-size: 23px; }
   }
 </style>
 <script>
@@ -1068,48 +1103,47 @@
       <div class="services-grid">
         <div class="service-card">
           <div class="service-icon">🦷</div>
-          <h3>Dental Implants</h3>
-          <p>Permanent, titanium-based tooth replacements that look and function just like natural teeth. Restore your smile permanently.</p>
+          <div class="service-card-text"><h3>Dental Implants</h3>
+          <p>Permanent, titanium-based tooth replacements that look and function just like natural teeth. Restore your smile permanently.</p></div>
         </div>
         <div class="service-card">
           <div class="service-icon">🔬</div>
-          <h3>Periodontal Treatment</h3>
-          <p>Expert gum disease diagnosis and treatment. Scaling, root planing, and advanced surgical procedures by an MDS specialist.</p>
+          <div class="service-card-text"><h3>Periodontal Treatment</h3>
+          <p>Expert gum disease diagnosis and treatment. Scaling, root planing, and advanced surgical procedures by an MDS specialist.</p></div>
         </div>
         <div class="service-card">
           <div class="service-icon">✨</div>
-          <h3>Teeth Whitening</h3>
-          <p>Professional-grade whitening treatments that safely brighten your smile several shades in just one visit.</p>
-        </div>
+          <div class="service-card-text"><h3>Teeth Whitening</h3>
+          <p>Professional-grade whitening treatments that safely brighten your smile several shades in just one visit.</p></div>
         <div class="service-card">
           <div class="service-icon">🏥</div>
-          <h3>Root Canal Treatment</h3>
-          <p>Pain-free, modern endodontic therapy to save infected teeth, performed with precision and utmost comfort.</p>
+          <div class="service-card-text"><h3>Root Canal Treatment</h3>
+          <p>Pain-free, modern endodontic therapy to save infected teeth, performed with precision and utmost comfort.</p></div>
         </div>
         <div class="service-card">
           <div class="service-icon">😬</div>
-          <h3>Orthodontics & Braces</h3>
-          <p>Braces, clear aligners, and retainers to straighten your teeth and correct bite alignment for all ages.</p>
+          <div class="service-card-text"><h3>Orthodontics & Braces</h3>
+          <p>Braces, clear aligners, and retainers to straighten your teeth and correct bite alignment for all ages.</p></div>
         </div>
         <div class="service-card">
           <div class="service-icon">💎</div>
-          <h3>Cosmetic Dentistry</h3>
-          <p>Veneers, bonding, contouring, and smile makeovers that transform your appearance with stunning results.</p>
+          <div class="service-card-text"><h3>Cosmetic Dentistry</h3>
+          <p>Veneers, bonding, contouring, and smile makeovers that transform your appearance with stunning results.</p></div>
         </div>
         <div class="service-card">
           <div class="service-icon">👑</div>
-          <h3>Crowns & Bridges</h3>
-          <p>High-quality ceramic and zirconia crowns and bridges that restore damaged or missing teeth beautifully.</p>
+          <div class="service-card-text"><h3>Crowns & Bridges</h3>
+          <p>High-quality ceramic and zirconia crowns and bridges that restore damaged or missing teeth beautifully.</p></div>
         </div>
         <div class="service-card">
           <div class="service-icon">🪥</div>
-          <h3>Dental Cleaning</h3>
-          <p>Professional scaling and polishing to remove tartar, plaque, and stains for optimal oral hygiene.</p>
+          <div class="service-card-text"><h3>Dental Cleaning</h3>
+          <p>Professional scaling and polishing to remove tartar, plaque, and stains for optimal oral hygiene.</p></div>
         </div>
         <div class="service-card">
           <div class="service-icon">👶</div>
-          <h3>Paediatric Dentistry</h3>
-          <p>Gentle, child-friendly dental care in a warm environment that helps kids build healthy dental habits early.</p>
+          <div class="service-card-text"><h3>Paediatric Dentistry</h3>
+          <p>Gentle, child-friendly dental care in a warm environment that helps kids build healthy dental habits early.</p></div>
         </div>
       </div>
     </section>
